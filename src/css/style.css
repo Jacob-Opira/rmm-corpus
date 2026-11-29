@@ -117,6 +117,7 @@ body {
 .status-processed { background: color-mix(in srgb, var(--processed) 25%, transparent); color: #6ee7b7; }
 .status-promoted { background: color-mix(in srgb, var(--promoted) 25%, transparent); color: #fcd34d; }
 .status-archived { background: color-mix(in srgb, var(--archived) 25%, transparent); color: #9ca3af; }
+.status-confidential { background: color-mix(in srgb, #ef4444 22%, transparent); color: #fca5a5; }
 
 .item-title {
   font-size: 1.1rem;

@@ -50,6 +50,7 @@ collections:
         widget: "select"
         options: ["inbox", "processed", "promoted", "archived"]
         default: "inbox"
+      - { label: "In confidence (never to the site without her say)", name: "confidential", widget: "boolean", default: false, required: false }
       - { label: "Promoted To", name: "promoted_to", widget: "string", required: false }
       - { label: "Raw Excerpt", name: "raw_excerpt", widget: "text", required: false }
       - { label: "Body", name: "body", widget: "markdown", required: false }

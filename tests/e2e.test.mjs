@@ -305,7 +305,9 @@ ok("home: items list and its search still there", (await page.$("#item-list")) !
   const empty = await page.$eval("#item-list", (l) => (l.querySelector(".empty") || {}).textContent || "");
   ok("home: one card per corpus item, or the empty notice", files.length ? cards === files.length : empty === "No items yet. Capture the first primary source.", `${files.length} files, ${cards} cards`);
   if (files.length) {
-    const slug = files[0].replace(/\.md$/, "");
+    // An item whose source is a web address (emails and other sources have no link to open).
+    const linked = files.find((f) => /^source_url:\s*"?https?:/m.test(fs.readFileSync(new URL("../src/content/items/" + f, import.meta.url), "utf8"))) || files[0];
+    const slug = linked.replace(/\.md$/, "");
     await page.goto(`${BASE}/content/items/${slug}/`, { waitUntil: "networkidle0" });
     const out = await page.$$eval("a[href^='http']", (as) => as.filter((a) => new URL(a.href).hostname !== "corpus.rmm.bladeoftheempire.com").map((a) => a.target));
     ok("item page: links leaving the corpus open in a new window", out.length > 0 && out.every((t) => t === "_blank"), JSON.stringify(out));

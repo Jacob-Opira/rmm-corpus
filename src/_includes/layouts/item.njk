@@ -8,6 +8,7 @@ layout: layouts/base.njk
   <header class="site-header">
     <div class="item-meta">
       <span class="status status-{{ status or 'inbox' }}">{{ status or "inbox" }}</span>
+      {% if confidential %}<span class="status status-confidential">in confidence</span>{% endif %}
       <span class="source-type">{{ source_type or "research" }}</span>
       {% if when %}<time datetime="{{ when | isoDate }}">{{ when | readableDate }}</time>{% endif %}
       {% if confirmation_status %}<span>{{ confirmation_status }}</span>{% endif %}

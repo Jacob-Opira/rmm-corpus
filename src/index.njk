@@ -39,6 +39,7 @@ title: RMM Research Corpus
     <a href="{{ item.url }}">
       <div class="item-meta">
         <span class="status status-{{ item.data.status or 'inbox' }}">{{ item.data.status or 'inbox' }}</span>
+        {% if item.data.confidential %}<span class="status status-confidential">in confidence</span>{% endif %}
         <span class="source-type">{{ item.data.source_type or 'research' }}</span>
         <time datetime="{{ when | isoDate }}">{{ when | readableDate }}</time>
       </div>
