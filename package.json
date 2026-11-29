@@ -1,0 +1,23 @@
+{
+  "name": "rmm-corpus",
+  "version": "2.3.1",
+  "type": "module",
+  "description": "RMM Research Corpus – primary-source intake and mining station for rmm.bladeoftheempire.com",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "rm -rf _site && eleventy && pagefind --site _site",
+    "clean": "rm -rf _site",
+    "deploy": "npm run build && wrangler deploy",
+    "dev:cf": "npm run build && wrangler dev"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

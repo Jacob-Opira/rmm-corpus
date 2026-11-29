@@ -1,0 +1,24 @@
+{
+  "name": "rmm-corpus",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  // Only serve on corpus.rmm.bladeoftheempire.com (behind Cloudflare Access), never on workers.dev
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Pages are served straight from _site. Only the mining station's
+    // receiving address goes through worker/index.js.
+    "run_worker_first": ["/api/*"]
+  },
+  // The mining station's data: one SQLite store, kept beside the site.
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "CorpusStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CorpusStore"] }],
+  "routes": [
+    { "pattern": "corpus.rmm.bladeoftheempire.com", "custom_domain": true }
+  ]
+}

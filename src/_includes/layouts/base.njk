@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ title }} · RMM Corpus</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="site-nav">
+      <a class="site-brand" href="/" aria-label="RMM Corpus home">
+        <img src="/images/rmm-logo.png" alt="" width="36" height="36">
+        <span>RMM</span>
+      </a>
+      <a href="/mine/">Mining</a>
+      <a href="/scripts/">Scripts</a>
+    </nav>
+    {{ content | safe }}
+    <footer class="site-foot">RMM Corpus v{{ version }}</footer>
+  </div>
+</body>
+</html>

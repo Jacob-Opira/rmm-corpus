@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+---
+{% set showSlug = page.filePathStem.split("/")[3] %}
+<nav class="crumbs">
+  <a href="/scripts/">Scripts</a> <span>›</span>
+  <a href="/content/scripts/{{ showSlug }}/">{{ show }}</a> <span>›</span>
+  {{ title }}
+</nav>
+
+<article class="transcript"
+         data-pagefind-body
+         data-pagefind-filter="show:{{ show }}"
+         data-pagefind-meta="title:{{ show }} · {{ title }}">
+  <header class="site-header">
+    <h1>{{ show }} · {{ title }}</h1>
+    <p class="tagline" data-pagefind-ignore>Season {{ season }}, episode {{ episode }}{% if source %} · {{ source }}{% endif %}</p>
+  </header>
+  {{ content | safe }}
+</article>
+
+<script type="module">
+  // Arriving from search: mark the matched words and jump to the first one.
+  if (new URLSearchParams(location.search).has("highlight")) {
+    await import("/pagefind/pagefind-highlight.js");
+    new PagefindHighlight({ highlightParam: "highlight" });
+    setTimeout(() => {
+      document.querySelector("mark.pagefind-highlight")
+        ?.scrollIntoView({ block: "center" });
+    }, 50);
+  }
+</script>

@@ -1,0 +1,14 @@
+{
+  "images": [
+    {
+      "name": "first picture.png",
+      "url": "/uploads/first%20picture.png",
+      "bytes": 82
+    },
+    {
+      "name": "second.png",
+      "url": "/uploads/second.png",
+      "bytes": 82
+    }
+  ]
+}

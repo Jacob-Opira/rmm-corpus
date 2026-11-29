@@ -1,0 +1,99 @@
+---
+layout: layouts/base.njk
+title: Scripts
+---
+
+<header class="site-header">
+  <h1>Scripts</h1>
+  <p class="tagline">Reference corpus for structure and style · {{ collections.episodes.length }} episodes</p>
+</header>
+
+<nav class="show-list">
+  {% for show in collections.shows %}
+  <a href="/content/scripts/{{ show.slug }}/">{{ show.name }} <span>{{ show.episodes.length }}</span></a>
+  {% endfor %}
+</nav>
+
+<section class="controls">
+  <input type="search" id="search" autocomplete="off"
+         placeholder='Search dialogue — "quotes" for an exact line' aria-label="Search dialogue">
+  <select id="show-filter" aria-label="Filter by show">
+    <option value="">All shows</option>
+    {% for show in collections.shows %}
+    <option value="{{ show.name }}">{{ show.name }}</option>
+    {% endfor %}
+  </select>
+</section>
+
+<p class="result-count" id="count"></p>
+<ul class="item-list" id="results"></ul>
+<button class="more" id="more" hidden>Show more</button>
+
+<script type="module">
+  const TOTAL = {{ collections.episodes.length }};
+  const PAGE = 25;
+  const input = document.getElementById("search");
+  const showFilter = document.getElementById("show-filter");
+  const count = document.getElementById("count");
+  const list = document.getElementById("results");
+  const more = document.getElementById("more");
+
+  let pagefind = null;
+  let results = [];
+  let shown = 0;
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function idle() {
+    list.innerHTML = "";
+    more.hidden = true;
+    count.textContent = `Type to search the dialogue of ${TOTAL} episodes.`;
+  }
+
+  async function renderNext() {
+    const batch = results.slice(shown, shown + PAGE);
+    const data = await Promise.all(batch.map((r) => r.data()));
+    for (const d of data) {
+      const li = document.createElement("li");
+      li.className = "item-card";
+      li.innerHTML = `<a href="${esc(d.url)}">
+          <h2 class="item-title">${esc(d.meta.title || d.url)}</h2>
+          <p class="item-summary">${d.excerpt}</p>
+        </a>`;
+      list.appendChild(li);
+    }
+    shown += batch.length;
+    more.hidden = shown >= results.length;
+  }
+
+  async function run() {
+    const q = input.value.trim();
+    if (!pagefind) return;
+    if (!q) return idle();
+    const filters = showFilter.value ? { show: showFilter.value } : {};
+    const search = await pagefind.debouncedSearch(q, { filters }, 200);
+    if (search === null) return; // superseded by a newer keystroke
+    results = search.results;
+    shown = 0;
+    list.innerHTML = "";
+    count.textContent = results.length
+      ? `${results.length} episode${results.length === 1 ? "" : "s"}`
+      : "No matches.";
+    await renderNext();
+  }
+
+  try {
+    pagefind = await import("/pagefind/pagefind.js");
+    await pagefind.options({ excerptLength: 36, highlightParam: "highlight" });
+    pagefind.init();
+    idle();
+  } catch (e) {
+    count.textContent = "Search index not built. Run npm run build.";
+  }
+
+  input.addEventListener("input", run);
+  showFilter.addEventListener("change", run);
+  more.addEventListener("click", renderNext);
+  input.focus();
+</script>

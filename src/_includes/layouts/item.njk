@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+---
+{% set when = date_published or captured_at %}
+<nav class="crumbs"><a href="/">Research</a> <span>›</span> {{ source_type or "research" }}</nav>
+
+<article class="item">
+  <header class="site-header">
+    <div class="item-meta">
+      <span class="status status-{{ status or 'inbox' }}">{{ status or "inbox" }}</span>
+      <span class="source-type">{{ source_type or "research" }}</span>
+      {% if when %}<time datetime="{{ when | isoDate }}">{{ when | readableDate }}</time>{% endif %}
+      {% if confirmation_status %}<span>{{ confirmation_status }}</span>{% endif %}
+    </div>
+    <h1>{{ title }}</h1>
+    {% if source_url %}<p class="tagline"><a href="{{ source_url }}" rel="noopener noreferrer">{{ source_url }}</a></p>{% endif %}
+  </header>
+
+  {% if summary %}<p class="item-summary">{{ summary }}</p>{% endif %}
+  {% if key_claims and key_claims.length %}
+  <h2>Key claims</h2>
+  <ul>{% for c in key_claims %}<li>{{ c }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  {{ content | safe }}
+</article>

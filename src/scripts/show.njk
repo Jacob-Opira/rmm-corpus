@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.shows
+  size: 1
+  alias: show
+permalink: "/content/scripts/{{ show.slug }}/"
+eleventyComputed:
+  title: "{{ show.name }}"
+---
+
+<nav class="crumbs"><a href="/scripts/">Scripts</a> <span>›</span> {{ show.name }}</nav>
+
+<header class="site-header">
+  <h1>{{ show.name }}</h1>
+  <p class="tagline">{{ show.episodes.length }} episodes</p>
+</header>
+
+{% for season, eps in show.episodes | groupby("data.season") %}
+<section class="season">
+  <h2>Season {{ season }}</h2>
+  <div class="ep-grid">
+    {% for ep in eps %}<a href="{{ ep.url }}">{{ ep.data.title }}</a>{% endfor %}
+  </div>
+</section>
+{% endfor %}

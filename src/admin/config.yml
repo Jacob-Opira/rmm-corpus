@@ -1,0 +1,55 @@
+backend:
+  name: github
+  repo: Jacob-Opira/rmm-corpus
+  branch: main
+  base_url: https://sveltia-cms-auth.shawnjacobs.workers.dev
+
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: items
+    label: Corpus Items
+    label_singular: Item
+    folder: src/content/items
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Source URL", name: "source_url", widget: "string", required: true }
+      - label: "Source Type"
+        name: "source_type"
+        widget: "select"
+        options: ["article", "paper", "transcript", "announcement", "thread", "research", "product", "security", "other"]
+        default: "research"
+      - { label: "Captured At", name: "captured_at", widget: "datetime", required: true }
+      - { label: "Date Published", name: "date_published", widget: "datetime", required: false }
+      - { label: "Authors", name: "authors", widget: "list", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Key Claims", name: "key_claims", widget: "list", required: false }
+      - label: "Entities"
+        name: "entities"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "People", name: "people", widget: "list", required: false }
+          - { label: "Organizations", name: "orgs", widget: "list", required: false }
+          - { label: "Works", name: "works", widget: "list", required: false }
+          - { label: "Concepts", name: "concepts", widget: "list", required: false }
+      - { label: "Topics", name: "topics", widget: "list", required: false }
+      - { label: "Stance / Debate", name: "stance_or_debate", widget: "text", required: false }
+      - label: "Confirmation Status"
+        name: "confirmation_status"
+        widget: "select"
+        options: ["claimed", "corroborated", "contested", "unknown"]
+        default: "claimed"
+      - { label: "Trajectory Notes", name: "trajectory_notes", widget: "text", required: false }
+      - { label: "Personal Notes", name: "personal_notes", widget: "text", required: false }
+      - label: "Status"
+        name: "status"
+        widget: "select"
+        options: ["inbox", "processed", "promoted", "archived"]
+        default: "inbox"
+      - { label: "Promoted To", name: "promoted_to", widget: "string", required: false }
+      - { label: "Raw Excerpt", name: "raw_excerpt", widget: "text", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }

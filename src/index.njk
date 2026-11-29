@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+title: RMM Research Corpus
+---
+
+<header class="site-header">
+  <h1>RMM Research Corpus</h1>
+  <p class="tagline">Primary sources · staging for rmm.bladeoftheempire.com</p>
+</header>
+
+<section class="mine-home" id="mine-home" hidden>
+  <div class="mine-home-head">
+    <input type="search" id="home-search" class="home-search" placeholder="Search sources: title, author, synopsis, tags" aria-label="Search sources" autocomplete="off">
+    <a class="mine-home-add" href="/mine/?add=new">+ Add text</a>
+  </div>
+  <div class="home-hero" id="home-hero" hidden></div>
+  <div id="mine-home-list" class="home-rows"></div>
+</section>
+<script type="module" src="/js/home-sources.js"></script>
+
+<h2 class="home-rowtitle home-itemshead">Captured items</h2>
+<section class="controls">
+  <input type="search" id="search" placeholder="Search title, summary, topics…" aria-label="Search">
+  <select id="status-filter" aria-label="Filter by status">
+    <option value="">All statuses</option>
+    <option value="inbox">Inbox</option>
+    <option value="processed">Processed</option>
+    <option value="promoted">Promoted</option>
+    <option value="archived">Archived</option>
+  </select>
+</section>
+
+<ul class="item-list" id="item-list">
+  {% for item in collections.items %}
+  {% set when = item.data.date_published or item.data.captured_at %}
+  <li class="item-card"
+      data-status="{{ item.data.status or 'inbox' }}"
+      data-search="{{ item.data.title | lower }} {{ item.data.summary | lower }} {{ (item.data.topics or []) | join(' ') | lower }}">
+    <a href="{{ item.url }}">
+      <div class="item-meta">
+        <span class="status status-{{ item.data.status or 'inbox' }}">{{ item.data.status or 'inbox' }}</span>
+        <span class="source-type">{{ item.data.source_type or 'research' }}</span>
+        <time datetime="{{ when | isoDate }}">{{ when | readableDate }}</time>
+      </div>
+      <h2 class="item-title">{{ item.data.title }}</h2>
+      {% if item.data.summary %}
+      <p class="item-summary">{{ item.data.summary | truncate(160) }}</p>
+      {% endif %}
+      {% if item.data.topics and item.data.topics.length %}
+      <div class="item-topics">
+        {% for topic in item.data.topics %}
+        <span class="topic">{{ topic }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </a>
+  </li>
+  {% else %}
+  <li class="empty">No items yet. Capture the first primary source.</li>
+  {% endfor %}
+</ul>
+
+<script>
+  const searchInput = document.getElementById("search");
+  const statusFilter = document.getElementById("status-filter");
+  const cards = document.querySelectorAll(".item-card");
+
+  function filterItems() {
+    const query = searchInput.value.toLowerCase().trim();
+    const status = statusFilter.value;
+    cards.forEach((card) => {
+      const matchesSearch = !query || card.dataset.search.includes(query);
+      const matchesStatus = !status || card.dataset.status === status;
+      card.style.display = matchesSearch && matchesStatus ? "" : "none";
+    });
+  }
+
+  searchInput.addEventListener("input", filterItems);
+  statusFilter.addEventListener("change", filterItems);
+</script>
+
+<div id="home-tail" class="home-rows home-tail"></div>
